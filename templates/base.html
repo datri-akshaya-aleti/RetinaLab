@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RetinaLab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="/">👁️ RetinaLab</a>
+  <div class="links">
+    {% for group, items in groups %}
+    <div class="menu">
+      <span class="link">{{ group }} ▾</span>
+      <div class="drop">
+        {% for slug, title, file, badge in items %}
+          {% set url = '/' + slug if slug in ready else '/module/' + slug %}
+          <a href="{{ url }}">{{ title }}<small>{{ file }}</small></a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</nav>
+<main class="page">{% block content %}{% endblock %}</main>
+</body>
+</html>

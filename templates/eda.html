@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="head">
+  <div class="crumb"><a href="/">Overview</a> / Data</div>
+  <h1>Exploratory Data Analysis</h1>
+  <p>Class balance, common conditions, image sizes and sample images.</p>
+</header>
+
+<div class="grid">
+  <div class="card"><h3>Class balance</h3>
+    <img src="{{ url_for('static', filename='charts/class_balance.png') }}"></div>
+  <div class="card"><h3>Most common conditions</h3>
+    <img src="{{ url_for('static', filename='charts/top_diseases.png') }}"></div>
+  <div class="card"><h3>Original image sizes</h3>
+    <img src="{{ url_for('static', filename='charts/image_sizes.png') }}"></div>
+</div>
+<div class="card"><h3>Sample images</h3>
+  <img src="{{ url_for('static', filename='charts/samples.png') }}"></div>
+{% endblock %}

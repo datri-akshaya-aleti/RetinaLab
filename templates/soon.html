@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="head">
+  <div class="crumb"><a href="/">Overview</a> / Models</div>
+  <h1>{{ it['icon'] }} {{ it['title'] }}</h1>
+  <p>{{ it['desc'] }}</p>
+</header>
+<div class="card">
+  <span class="badge soon">Coming soon</span>
+  <p>This module will be built in a later step. Its code will live in <code>{{ it['file'] }}</code>.</p>
+</div>
+{% endblock %}

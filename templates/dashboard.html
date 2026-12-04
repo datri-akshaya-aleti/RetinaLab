@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RetinaLab</title>
+<style>
+:root{--teal:#0f9d9a;--blue:#2563a8;--soft:#e3f6f5;--ink:#16324a;--mut:#6b8294;--line:#dbe8ee}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:60px 54px 1fr 34px;overflow:hidden;background:#f5fafc;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:30px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:18px;color:var(--teal)}.logo small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+#tabs{display:flex;height:100%}
+.tab{border:0;background:none;padding:0 20px;font-family:inherit;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tab.on{color:var(--blue);border-color:var(--teal)}
+.pill{margin-left:auto;font-size:12px;padding:5px 12px;border-radius:99px;background:var(--soft);color:var(--teal);font-weight:600}
+#chips{display:flex;align-items:center;gap:8px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f2b27c;margin-right:7px}
+.chip.ready i{background:#3cc08a}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:16px 24px;min-height:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:0;overflow:auto}
+.card h2{margin:0 0 4px;font-size:20px}.mut{color:var(--mut)}
+.drop{display:flex;align-items:center;justify-content:center;border:2px dashed #9ad7d5;border-radius:14px;background:var(--soft);height:250px;margin-top:12px;cursor:pointer;color:var(--teal);font-weight:600;overflow:hidden}
+.drop img{max-width:100%;max-height:246px}
+.run{margin-top:14px;width:100%;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.run:hover{background:#1c4f8a}
+.res{margin-top:14px;font-size:14px}
+.note{background:#fff4e8;color:#8a5a2b;border-radius:10px;padding:10px 14px;font-size:13px}
+.st{font-size:11px;padding:3px 10px;border-radius:99px;background:#d6f3e6;color:#1f7a54;vertical-align:middle}.st.soon{background:#fff0dc;color:#a8662a}
+.met{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.met div{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+.met b{display:block;font-size:22px;color:var(--teal)}.met span{font-size:12px;color:var(--mut)}
+.pb{height:12px;border-radius:99px;overflow:hidden;margin:4px 0 12px;background:#e8eff3}.pb i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;color:var(--mut);background:var(--soft)}
+.ok{color:#1f7a54;font-weight:700}.bad{color:#c0392b;font-weight:700}
+.curve{display:flex;align-items:flex-end;gap:2px;height:70px;margin:8px 0}
+.curve i{flex:1;background:var(--teal);border-radius:2px 2px 0 0;min-height:2px}
+.try{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.try select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-family:inherit}
+.try b{background:var(--soft);color:var(--teal);padding:4px 12px;border-radius:99px}
+.imgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.imgs img{width:100%;max-height:62vh;object-fit:contain;border:1px solid var(--line);border-radius:10px}
+footer{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut);background:#fff;border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header>
+  <div class="logo">RetinaLab<small>Deep Learning on retinal fundus images</small></div>
+  <div id="tabs"></div>
+  <div class="pill">Educational use only</div>
+</header>
+<div id="chips"></div>
+<main id="view"></main>
+<footer>Research project. Not for medical diagnosis. Dataset: RFMiD (CC BY 4.0)</footer>
+
+<script>
+const M={{ modules|tojson }}, D={{ data|tojson }};
+const TABS={Data:['load','eda'],Baselines:['and','or','xor','perceptron','mlp','ann'],
+  'Deep Models':['cnn','rnn','lstm','gru','resnet50','efficientnet_b0','convnext_tiny'],Compare:['compare']};
+const ORDER=['perceptron','mlp','ann','cnn','rnn','lstm','gru','resnet50','efficientnet_b0','convnext_tiny'];
+const GATES=['and','or','xor'];
+const $=s=>document.querySelector(s), get=id=>M.find(x=>x.id===id);
+let tab='Data', cur='load', G=null;
+
+const fmt=v=>v===undefined?'-':v.toFixed(3);
+
+const bars=()=>D.splits.map(s=>`<div>${s.name} <small class="mut">${s.total} images</small>
+ <div class="pb"><i style="background:linear-gradient(90deg,#3cc08a ${100-s.pct}%,#2563a8 ${100-s.pct}%)"></i></div></div>`).join('')
+ +'<small class="mut">Green = normal, blue = abnormal</small>';
+
+const loadView=()=>`<div class="card"><h2>Load Dataset</h2><p class="mut">RFMiD fundus images with the official splits.</p>
+ <table><tr><th>Split</th><th>Images</th><th>Normal</th><th>Abnormal</th><th>%</th></tr>
+ ${D.splits.map(s=>`<tr><td>${s.name}</td><td>${s.total}</td><td>${s.normal}</td><td>${s.abnormal}</td><td>${s.pct}%</td></tr>`).join('')}</table></div>
+ <div class="card"><h2>Class balance</h2><br>${bars()}
+ <p class="note">About 79% of images are abnormal, so we judge models by recall and F1, not accuracy alone.</p></div>`;
+
+const edaView=()=>`<div class="card" style="grid-column:1/-1"><h2>Exploratory analysis</h2>
+ <div class="imgs">${D.charts.map(c=>`<img src="/static/charts/${c}">`).join('')}</div></div>`;
+
+const compareView=()=>`<div class="card"><h2>Model comparison</h2>
+ <p class="mut">Test set, 640 images. Always saying "abnormal" scores 0.791.</p>
+ <table><tr><th>Model</th><th>Params</th><th>Acc</th><th>Macro-F1</th><th>Normal rec</th><th>Abn rec</th></tr>
+ ${ORDER.filter(k=>D.results[k]).map(k=>{const r=D.results[k];
+  return `<tr><td>${r.model}</td><td>${r.parameters}</td><td>${fmt(r.accuracy)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.recall_normal)}</td><td>${fmt(r.recall_abnormal)}</td></tr>`}).join('')}</table></div>
+ <div class="card"><img src="/static/results/comparison.png" style="width:100%;border-radius:10px"></div>`;
+
+const metrics=id=>{const r=D.results[id]||{};
+ return `<div class="met"><div><b>${fmt(r.accuracy)}</b><span>Accuracy</span></div>
+ <div><b>${fmt(r.recall_normal)}</b><span>Normal recall</span></div>
+ <div><b>${fmt(r.macro_f1)}</b><span>Macro-F1</span></div></div>`};
+
+const infoCard=(m,badge,extra)=>`<div class="card"><h2>${m.title} <span class="st ${badge==='No results yet'?'soon':''}">${badge}</span></h2>
+ <small class="mut">${m.file}</small><p>${m.text}</p><ul>${m.how.map(h=>`<li>${h}</li>`).join('')}</ul>${extra}</div>`;
+
+const modelView=m=>`<div class="card"><h2>Try it yourself</h2>
+ <p class="mut">Upload a retinal fundus image to see what ${m.title} predicts.</p>
+ <label class="drop"><input type="file" id="f" accept="image/*" hidden><span id="hint">Click to choose an image</span></label>
+ <button class="run" id="run">Run prediction</button><div class="res" id="res"></div></div>`
+ + infoCard(m, D.results[m.id]?'Trained':'No results yet', metrics(m.id));
+
+const gateView=m=>`<div class="card"><h2>${m.title}</h2><div id="gate" class="mut">Training...</div></div>`
+ + infoCard(m,'Live demo','<div id="gmet"></div><div id="curve"></div>');
+
+function wire(){
+  const f=$('#f');
+  f.onchange=()=>{const x=f.files[0]; if(x) $('#hint').innerHTML=`<img src="${URL.createObjectURL(x)}">`};
+  $('#run').onclick=async()=>{
+    const x=f.files[0], res=$('#res');
+    if(!x){res.innerHTML='<span class="mut">Choose an image first.</span>';return}
+    const fd=new FormData(); fd.append('model',cur); fd.append('image',x);
+    res.textContent='Running...';
+    try{
+      const j=await (await fetch('/predict',{method:'POST',body:fd})).json();
+      if(!j.ready){res.innerHTML=`<div class="note">${j.message||'Prediction failed.'}</div>`;return}
+      res.innerHTML=`<b style="font-size:18px">${j.label}</b>
+        <div class="pb"><i style="width:${(j.abnormal*100).toFixed(0)}%;background:#2563a8"></i></div>
+        Normal ${(j.normal*100).toFixed(1)}% | Abnormal ${(j.abnormal*100).toFixed(1)}%
+        <p class="mut" style="font-size:12px">Educational demo only. Small models trained on 1,920 images are not reliable for real cases.</p>`;
+    }catch(e){res.textContent='Could not reach the server.'}
+  };
+}
+
+async function loadGate(id){
+  try{
+    G=await (await fetch('/gate/'+id)).json();
+    const xor=id==='xor';
+    $('#gate').innerHTML=`<table><tr><th>x1</th><th>x2</th><th>Actual</th><th>Perceptron</th>${xor?'<th>MLP prob</th><th>MLP</th>':''}</tr>
+     ${G.rows.map(r=>`<tr><td>${r.x[0]}</td><td>${r.x[1]}</td><td>${r.actual}</td>
+       <td class="${r.perceptron===r.actual?'ok':'bad'}">${r.perceptron}</td>
+       ${xor?`<td>${r.mlp_prob}</td><td class="${r.mlp===r.actual?'ok':'bad'}">${r.mlp}</td>`:''}</tr>`).join('')}</table>
+     <p>${G.solved?`Perceptron solved it: 0 errors at epoch ${G.epochs} (w = ${G.w}, b = ${G.b}).`
+       :`Perceptron never reached 0 errors in ${G.epochs} epochs.`}${xor?` The MLP reached loss ${G.mlp_loss} and gets all four rows right.`:''}</p>
+     <div class="try">Try inputs: x1 <select id="a"><option>0</option><option>1</option></select>
+       x2 <select id="b"><option>0</option><option>1</option></select> <span id="out"></span></div>`;
+    const mx=Math.max(...G.history,1);
+    $('#curve').innerHTML=`<p class="mut" style="margin-bottom:0">Errors per epoch (perceptron)</p>
+      <div class="curve">${G.history.map(e=>`<i style="height:${Math.max(3,e/mx*70)}px"></i>`).join('')}</div>`;
+    const pa=G.rows.filter(r=>r.perceptron===r.actual).length/4;
+    const ma=xor?G.rows.filter(r=>r.mlp===r.actual).length/4:null;
+    const box=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+    $('#gmet').innerHTML='<div class="met">'+(xor
+      ? box(pa*100+'%','Perceptron accuracy')+box(ma*100+'%','MLP accuracy')+box(G.mlp_loss,'MLP final loss')
+      : box(pa*100+'%','Accuracy')+box(G.epochs,'Epochs to finish')+box(G.history[G.history.length-1],'Final errors'))+'</div>';
+    const upd=()=>{const a=+$('#a').value,b=+$('#b').value, r=G.rows.find(r=>r.x[0]===a&&r.x[1]===b);
+      $('#out').innerHTML=`Perceptron says <b>${r.perceptron}</b>`+(xor?` | MLP says <b>${r.mlp}</b>`:'')+` | correct answer <b>${r.actual}</b>`};
+    $('#a').onchange=upd; $('#b').onchange=upd; upd();
+  }catch(e){$('#gate').textContent='Could not load this demo.'}
+}
+
+function render(){
+  $('#tabs').innerHTML=Object.keys(TABS).map(t=>`<button class="tab ${t===tab?'on':''}" onclick="goTab('${t}')">${t}</button>`).join('');
+  $('#chips').innerHTML=TABS[tab].map(id=>{const m=get(id);
+    return `<button class="chip ${m.ready?'ready':''} ${id===cur?'on':''}" onclick="pick('${id}')"><i></i>${m.title}</button>`}).join('');
+  const v=$('#view');
+  if(cur==='load') v.innerHTML=loadView();
+  else if(cur==='eda') v.innerHTML=edaView();
+  else if(cur==='compare') v.innerHTML=compareView();
+  else if(GATES.includes(cur)){v.innerHTML=gateView(get(cur)); loadGate(cur);}
+  else {v.innerHTML=modelView(get(cur)); wire();}
+}
+function goTab(t){tab=t;cur=TABS[t][0];render()}
+function pick(id){cur=id;render()}
+render();
+</script></body></html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="head">
+  <div class="crumb"><a href="/">Overview</a> / Data</div>
+  <h1>Load Dataset</h1>
+  <p>RFMiD retinal fundus images with the official train, validation and test split.</p>
+</header>
+
+<div class="card">
+  <table>
+    <tr><th>Split</th><th>Images</th><th>Normal</th><th>Abnormal</th><th>% abnormal</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.split }}</td><td>{{ r.total }}</td><td>{{ r.normal }}</td>
+        <td>{{ r.abnormal }}</td><td>{{ r.pct }}%</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<p class="note">About 79% of the images are abnormal, so accuracy alone is misleading. We report recall and F1.</p>
+{% endblock %}

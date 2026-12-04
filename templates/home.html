@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div>
+    <span class="tag">M.Tech Deep Learning project</span>
+    <h1>Retinal image recognition, from one neuron to deep networks</h1>
+    <p>Compare a perceptron, MLP, ANN, CNN, RNN and pretrained models on retinal fundus images, and see which one separates normal from abnormal best.</p>
+    <a class="btn" href="/eda">Explore the dataset</a>
+    <a class="btn ghost" href="/load">Dataset summary</a>
+  </div>
+  <div class="hero-art">👁️</div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>{{ stats.images }}</b><span>Fundus images</span></div>
+  <div class="stat"><b>3</b><span>Official splits</span></div>
+  <div class="stat"><b>{{ stats.pct }}%</b><span>Abnormal images</span></div>
+  <div class="stat"><b>{{ stats.modules }}</b><span>Model pages</span></div>
+</section>
+
+<h2 class="sec">Project pipeline</h2>
+<ol class="steps">
+  {% for n, t, d in steps %}
+  <li><span class="num">{{ n }}</span><b>{{ t }}</b><small>{{ d }}</small></li>
+  {% endfor %}
+</ol>
+
+{% for s in sections %}
+<h2 class="sec">{{ s['name'] }}</h2>
+<div class="cards">
+  {% for it in s['items'] %}
+  <a class="mcard" href="{{ it['url'] }}">
+    <span class="ico">{{ it['icon'] }}</span>
+    <b>{{ it['title'] }}</b>
+    <p>{{ it['desc'] }}</p>
+    <span class="badge {{ 'ready' if it['ready'] else 'soon' }}">{{ 'Ready' if it['ready'] else 'Coming soon' }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{% endblock %}

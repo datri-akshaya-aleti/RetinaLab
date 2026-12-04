@@ -1,0 +1,8 @@
+{
+  "model": "Perceptron",
+  "parameters": 1025,
+  "accuracy": 0.8422,
+  "recall_normal": 0.7463,
+  "recall_abnormal": 0.8676,
+  "macro_f1": 0.7806
+}

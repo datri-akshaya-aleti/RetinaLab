@@ -1,0 +1,8 @@
+{
+  "model": "LSTM",
+  "parameters": 25218,
+  "accuracy": 0.8,
+  "recall_normal": 0.7836,
+  "recall_abnormal": 0.8043,
+  "macro_f1": 0.7427
+}

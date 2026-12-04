@@ -1,0 +1,8 @@
+{
+  "model": "CNN",
+  "parameters": 98178,
+  "accuracy": 0.7844,
+  "recall_normal": 0.8134,
+  "recall_abnormal": 0.7767,
+  "macro_f1": 0.7315
+}

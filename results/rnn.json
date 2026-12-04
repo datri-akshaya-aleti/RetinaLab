@@ -1,0 +1,8 @@
+{
+  "model": "RNN",
+  "parameters": 6402,
+  "accuracy": 0.7891,
+  "recall_normal": 0.8209,
+  "recall_abnormal": 0.7806,
+  "macro_f1": 0.7369
+}

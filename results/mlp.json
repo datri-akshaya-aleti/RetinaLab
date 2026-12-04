@@ -1,0 +1,8 @@
+{
+  "model": "MLP",
+  "parameters": 295554,
+  "accuracy": 0.8547,
+  "recall_normal": 0.5373,
+  "recall_abnormal": 0.9387,
+  "macro_f1": 0.7592
+}

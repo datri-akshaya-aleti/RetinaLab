@@ -1,0 +1,9 @@
+{
+  "model": "ANN",
+  "variant": "C deeper + weights + BN",
+  "parameters": 691074,
+  "accuracy": 0.8594,
+  "recall_normal": 0.7687,
+  "recall_abnormal": 0.8834,
+  "macro_f1": 0.8022
+}

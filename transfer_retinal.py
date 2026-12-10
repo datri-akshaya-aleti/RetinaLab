@@ -5,12 +5,13 @@
     python transfer_retinal.py convnext_tiny
     python transfer_retinal.py resnet50 200      # quick test: at most 200 images per split
 """
+import json
 import sys
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, recall_score
 from torch.utils.data import DataLoader, TensorDataset
 
 import retinal_common as rc
@@ -88,8 +89,22 @@ def main(name, limit=None):
     res = rc.save_result(name, rc.compute_metrics(yte.numpy(), logits), logits,
                          {"model": name, "params": rc.count_params(model),
                           "best_val_macro_f1": round(float(best_f1), 4), "history": history})
+
+    # Add the keys the dashboard reads (normal recall = recall of class 0)
+    pred = logits.argmax(1).numpy()
+    extra = {"recall_normal": round(float(recall_score(yte.numpy(), pred, pos_label=0, zero_division=0)), 4),
+             "recall_abnormal": round(float(recall_score(yte.numpy(), pred, pos_label=1, zero_division=0)), 4),
+             "parameters": rc.count_params(model)}
+    res.update(extra)
+    path = rc.HERE / "results" / f"{name}.json"
+    if path.exists():
+        d = json.loads(path.read_text())
+        d.update(extra)
+        path.write_text(json.dumps(d, indent=2))
+
     torch.save({"state": best_state, "name": name}, rc.HERE / "models" / f"{name}.pt")
     print("Saved:", {k: res[k] for k in ("accuracy", "recall", "specificity", "macro_f1", "auc")})
+    print("Normal recall:", extra["recall_normal"], "| Abnormal recall:", extra["recall_abnormal"])
 
 
 if __name__ == "__main__":

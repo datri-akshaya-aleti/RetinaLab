@@ -1,0 +1,52 @@
+{
+  "accuracy": 0.8953,
+  "recall": 0.8814,
+  "specificity": 0.9478,
+  "precision": 0.9845,
+  "macro_f1": 0.8607,
+  "auc": 0.9646,
+  "confusion": {
+    "tn": 127,
+    "fp": 7,
+    "fn": 60,
+    "tp": 446
+  },
+  "model": "ConvNeXt-Tiny",
+  "params": 27821666,
+  "best_val_macro_f1": 0.8322,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4693,
+      "val_macro_f1": 0.7158,
+      "phase": "head only"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3942,
+      "val_macro_f1": 0.8124,
+      "phase": "head only"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.431,
+      "val_macro_f1": 0.8322,
+      "phase": "fine-tune"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3294,
+      "val_macro_f1": 0.7602,
+      "phase": "fine-tune"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.2727,
+      "val_macro_f1": 0.8247,
+      "phase": "fine-tune"
+    }
+  ],
+  "recall_normal": 0.9478,
+  "recall_abnormal": 0.8814,
+  "parameters": 27821666
+}

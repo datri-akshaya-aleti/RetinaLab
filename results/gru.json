@@ -11,7 +11,7 @@
     "fn": 141,
     "tp": 365
   },
-  "model": "gru",
+  "model": "GRU",
   "params": 18946,
   "best_val_macro_f1": 0.6606,
   "history": [
@@ -165,5 +165,8 @@
       "loss": 0.5629,
       "val_macro_f1": 0.6352
     }
-  ]
+  ],
+  "recall_normal": 0.8284,
+  "recall_abnormal": 0.7213,
+  "parameters": 18946
 }

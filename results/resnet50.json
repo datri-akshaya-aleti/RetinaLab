@@ -1,0 +1,52 @@
+{
+  "accuracy": 0.9047,
+  "recall": 0.8953,
+  "specificity": 0.9403,
+  "precision": 0.9826,
+  "macro_f1": 0.871,
+  "auc": 0.9705,
+  "confusion": {
+    "tn": 126,
+    "fp": 8,
+    "fn": 53,
+    "tp": 453
+  },
+  "model": "ResNet50",
+  "params": 23512130,
+  "best_val_macro_f1": 0.8171,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5315,
+      "val_macro_f1": 0.7099,
+      "phase": "head only"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.4323,
+      "val_macro_f1": 0.7726,
+      "phase": "head only"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.3701,
+      "val_macro_f1": 0.8072,
+      "phase": "fine-tune"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3035,
+      "val_macro_f1": 0.8113,
+      "phase": "fine-tune"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.2511,
+      "val_macro_f1": 0.8171,
+      "phase": "fine-tune"
+    }
+  ],
+  "recall_normal": 0.9403,
+  "recall_abnormal": 0.8953,
+  "parameters": 23512130
+}

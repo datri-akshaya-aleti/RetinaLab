@@ -1,0 +1,52 @@
+{
+  "accuracy": 0.8625,
+  "recall": 0.8379,
+  "specificity": 0.9552,
+  "precision": 0.986,
+  "macro_f1": 0.8251,
+  "auc": 0.9598,
+  "confusion": {
+    "tn": 128,
+    "fp": 6,
+    "fn": 82,
+    "tp": 424
+  },
+  "model": "EfficientNet-B0",
+  "params": 4010110,
+  "best_val_macro_f1": 0.7999,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5154,
+      "val_macro_f1": 0.727,
+      "phase": "head only"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.4355,
+      "val_macro_f1": 0.7462,
+      "phase": "head only"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.4022,
+      "val_macro_f1": 0.782,
+      "phase": "fine-tune"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.328,
+      "val_macro_f1": 0.7999,
+      "phase": "fine-tune"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.2911,
+      "val_macro_f1": 0.7965,
+      "phase": "fine-tune"
+    }
+  ],
+  "recall_normal": 0.9552,
+  "recall_abnormal": 0.8379,
+  "parameters": 4010110
+}

@@ -1,5 +1,7 @@
 import json
+from datetime import datetime
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 import torch
@@ -9,6 +11,7 @@ from flask import Flask, render_template, request, jsonify
 
 import load_data as ld
 from retinal_common import build_transfer, IMAGENET_MEAN, IMAGENET_STD
+from training_jobs import TrainingJobs, COMMANDS
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024   # reject uploads over 16 MB
@@ -16,6 +19,10 @@ HERE = Path(__file__).parent
 
 # Must match SIZE in transfer_retinal.py
 TRANSFER_SIZE = 160
+
+NAMES = {"perceptron": "Perceptron", "mlp": "MLP", "ann": "ANN", "cnn": "CNN", "rnn": "RNN",
+         "lstm": "LSTM", "gru": "GRU", "resnet50": "ResNet50",
+         "efficientnet_b0": "EfficientNet-B0", "convnext_tiny": "ConvNeXt-Tiny"}
 
 
 def mod(id, group, title, file, text, how):
@@ -54,7 +61,7 @@ MODULES = [
         ["ReLU, dropout 0.3, He initialisation", "Leans towards predicting abnormal"]),
     mod("ann", B, "ANN", "ann_retinal.py",
         "A deeper network with class weights and batch normalisation.",
-        ["Three variants compared on validation F1", "Best model overall on macro-F1"]),
+        ["Three variants compared on validation F1", "Best of the small baseline models on macro-F1"]),
     mod("cnn", M, "CNN", "cnn_retinal.py",
         "A small convolutional network on 128x128 colour images.",
         ["Four conv blocks with batch normalisation",
@@ -136,6 +143,13 @@ SCRIPT_NAMES = {"resnet50": "ResNet_retinal", "efficientnet_b0": "EfficientNet_r
                 "convnext_tiny": "convnext_retinal", "gru": "GRU_retinal"}
 
 
+def training_done(model, status):
+    _cache.pop(model, None)    # forget the old weights so predictions use the newly trained model
+
+
+jobs = TrainingJobs(HERE, on_done=training_done)
+
+
 def get_model(mid):
     """Return the loaded model, or an error message string."""
     if mid in _cache:
@@ -206,6 +220,10 @@ def classify(mid, img, model):
     return float(p[0]), float(p[1])
 
 
+def model_file(mid):
+    name = "perceptron.npz" if mid == "perceptron" else f"{mid}.pt"
+    return HERE / "models" / name
+
 @app.route("/predict", methods=["POST"])
 def predict():
     mid = request.form.get("model", "")
@@ -225,6 +243,55 @@ def predict():
     normal, abnormal = classify(mid, img, model)
     return jsonify(ready=True, label="Abnormal" if abnormal >= 0.5 else "Normal",
                    normal=normal, abnormal=abnormal)
+
+@app.after_request
+def no_cache(response):
+    """Never let the browser reuse an old answer for the API or for predictions."""
+    if request.path.startswith("/api/") or request.path == "/predict":
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+# ---------------------------------------------------------------- results + training
+def load_results():
+    """Read every results/*.json and give the keys the dashboard expects."""
+    results = {}
+    for f in (HERE / "results").glob("*.json"):
+        if f.stem == "all_models":
+            continue
+        r = json.loads(f.read_text(encoding="utf-8"))
+        # newer scripts save different key names; map them to what the dashboard reads
+        if "recall_normal" not in r and "specificity" in r:
+            r["recall_normal"] = r["specificity"]       # specificity = recall of the normal class
+        if "recall_abnormal" not in r and "recall" in r:
+            r["recall_abnormal"] = r["recall"]
+        if "parameters" not in r and "params" in r:
+            r["parameters"] = r["params"]
+        r["model"] = NAMES.get(f.stem, r.get("model", f.stem))
+        results[f.stem] = r
+    return results
+
+
+@app.route("/api/results")
+def api_results():
+    return jsonify(load_results())
+
+
+@app.route("/api/training")
+def training_status():
+    return jsonify(job=jobs.snapshot())
+
+
+@app.route("/api/training/<mid>", methods=["POST"])
+def start_training(mid):
+    if mid not in COMMANDS:
+        return jsonify(error="This model cannot be trained from the dashboard."), 404
+    config = request.get_json(silent=True)
+    epochs = config.get("epochs") if isinstance(config, dict) else None
+    if type(epochs) is not int or not 1 <= epochs <= 500:
+        return jsonify(error="Choose a whole number of epochs from 1 to 500."), 400
+    if not jobs.start(mid, epochs):
+        return jsonify(error="A model is already training. Wait for it to finish."), 409
+    return jsonify(job=jobs.snapshot()), 202
 
 
 # ---------------------------------------------------------------- gate demos
@@ -295,10 +362,7 @@ def index():
     ab = sum(x["abnormal"] for x in splits)
     charts = [p.name for p in sorted((HERE / "static" / "charts").glob("*.png"))]
 
-    results = {}
-    for f in (HERE / "results").glob("*.json"):
-        if f.stem != "all_models":
-            results[f.stem] = json.loads(f.read_text())
+    results = load_results()
     for x in MODULES:
         if x["id"] in ("load", "eda", "and", "or", "xor") or x["id"] in results:
             x["ready"] = True

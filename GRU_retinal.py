@@ -4,6 +4,7 @@
 Expects data/retinal_32.npz with X_train, y_train, X_val, y_val, X_test, y_test.
 If your key names differ, change KEYS below.
 """
+import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -14,7 +15,7 @@ import retinal_common as rc
 
 KEYS = dict(X_train="X_train", y_train="y_train", X_val="X_val",
             y_val="y_val", X_test="X_test", y_test="y_test")
-EPOCHS, BATCH, LR = 30, 64, 1e-3
+EPOCHS, BATCH, LR = int(os.environ.get("EPOCHS", 30)), 64, 1e-3
 
 
 class SeqNet(nn.Module):
@@ -77,8 +78,7 @@ def main():
                           average="macro", zero_division=0)
         history.append({"epoch": epoch + 1, "loss": round(total / len(Xtr), 4),
                         "val_macro_f1": round(float(val_f1), 4)})
-        if (epoch + 1) % 5 == 0:
-            print(history[-1])
+        print(history[-1], flush=True)
         if val_f1 > best_f1:
             best_f1 = val_f1
             best_state = {k: v.clone() for k, v in model.state_dict().items()}

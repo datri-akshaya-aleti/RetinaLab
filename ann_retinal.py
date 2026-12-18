@@ -1,4 +1,5 @@
 import copy
+import os
 import json
 import numpy as np
 import torch
@@ -6,7 +7,7 @@ import torch.nn as nn
 from pathlib import Path
 from torch.utils.data import DataLoader, TensorDataset
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, confusion_matrix
-
+EPOCHS = int(os.environ.get("EPOCHS", 30))      # the dashboard sets this; 30 is used when run by hand
 d = np.load(r"D:\RetinalDL\data\retinal_32.npz")
 
 
@@ -58,13 +59,13 @@ def train(name, sizes, bn, weighted):
     loss_fn = nn.CrossEntropyLoss(weight=class_w if weighted else None)
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
     best_f1, best_state = -1.0, None
-    for epoch in range(30):
+    for epoch in range(EPOCHS):
         model.train()
         for xb, yb in loader:
             opt.zero_grad()
             loss_fn(model(xb), yb).backward()
             opt.step()
-        f1 = macro_f1(yva, predict(model, Xva))
+        print(f"{name} | epoch {epoch + 1} | val macro-F1 {f1:.3f}", flush=True)
         if f1 > best_f1:
             best_f1, best_state = f1, copy.deepcopy(model.state_dict())
     model.load_state_dict(best_state)

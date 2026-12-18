@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 .idea/
 data/
-models/*.pt
+*.pt
+history/

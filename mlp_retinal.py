@@ -1,4 +1,5 @@
 import copy
+import os
 import json
 import numpy as np
 import torch
@@ -6,7 +7,7 @@ import torch.nn as nn
 from pathlib import Path
 from torch.utils.data import DataLoader, TensorDataset
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, confusion_matrix
-
+EPOCHS = int(os.environ.get("EPOCHS", 30))      # the dashboard sets this; 30 is used when run by hand
 torch.manual_seed(42)
 np.random.seed(42)
 d = np.load(r"D:\RetinalDL\data\retinal_32.npz")
@@ -51,7 +52,7 @@ def macro_f1(y, p):
 
 
 best_f1, best_state = -1.0, None
-for epoch in range(1, 31):
+for epoch in range(1, EPOCHS + 1):
     model.train()
     total = 0.0
     for xb, yb in loader:

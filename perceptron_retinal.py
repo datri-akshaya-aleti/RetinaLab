@@ -1,8 +1,9 @@
 import json
+import os
 import numpy as np
 from pathlib import Path
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, confusion_matrix
-
+EPOCHS = int(os.environ.get("EPOCHS", 30))      # the dashboard sets this; 30 is used when run by hand
 d = np.load(r"D:\RetinalDL\data\retinal_32.npz")
 
 
@@ -30,7 +31,7 @@ rng = np.random.default_rng(42)
 w, b, lr = np.zeros(Xtr.shape[1]), 0.0, 0.01
 best = (-1.0, w.copy(), b)
 
-for epoch in range(1, 31):
+for epoch in range(1, EPOCHS + 1):
     for i in rng.permutation(len(Xtr)):
         err = ytr[i] - int(Xtr[i] @ w + b >= 0)
         if err:

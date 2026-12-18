@@ -1,52 +1,52 @@
 {
-  "accuracy": 0.9047,
-  "recall": 0.8953,
+  "accuracy": 0.8812,
+  "recall": 0.8656,
   "specificity": 0.9403,
-  "precision": 0.9826,
-  "macro_f1": 0.871,
-  "auc": 0.9705,
+  "precision": 0.9821,
+  "macro_f1": 0.8442,
+  "auc": 0.9621,
   "confusion": {
     "tn": 126,
     "fp": 8,
-    "fn": 53,
-    "tp": 453
+    "fn": 68,
+    "tp": 438
   },
   "model": "ResNet50",
   "params": 23512130,
-  "best_val_macro_f1": 0.8171,
+  "best_val_macro_f1": 0.8,
   "history": [
     {
       "epoch": 1,
-      "loss": 0.5315,
-      "val_macro_f1": 0.7099,
+      "loss": 0.5243,
+      "val_macro_f1": 0.7582,
       "phase": "head only"
     },
     {
       "epoch": 2,
-      "loss": 0.4323,
-      "val_macro_f1": 0.7726,
+      "loss": 0.4325,
+      "val_macro_f1": 0.7507,
       "phase": "head only"
     },
     {
       "epoch": 3,
-      "loss": 0.3701,
-      "val_macro_f1": 0.8072,
+      "loss": 0.3715,
+      "val_macro_f1": 0.7864,
       "phase": "fine-tune"
     },
     {
       "epoch": 4,
-      "loss": 0.3035,
-      "val_macro_f1": 0.8113,
+      "loss": 0.3105,
+      "val_macro_f1": 0.8,
       "phase": "fine-tune"
     },
     {
       "epoch": 5,
-      "loss": 0.2511,
-      "val_macro_f1": 0.8171,
+      "loss": 0.2697,
+      "val_macro_f1": 0.7991,
       "phase": "fine-tune"
     }
   ],
   "recall_normal": 0.9403,
-  "recall_abnormal": 0.8953,
+  "recall_abnormal": 0.8656,
   "parameters": 23512130
 }

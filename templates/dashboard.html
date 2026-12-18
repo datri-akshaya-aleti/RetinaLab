@@ -7,6 +7,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial
 
 header{position:sticky;top:0;z-index:10;height:var(--hh);display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;align-items:center;justify-content:center;flex:none}
 .brand b{display:block;font-size:17px;color:var(--navy);line-height:1.2}
 .brand small{display:block;font-size:11.5px;color:var(--mut);line-height:1.2}
 .hr{margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -19,10 +20,12 @@ header{position:sticky;top:0;z-index:10;height:var(--hh);display:flex;align-item
 .sec:first-child{margin-top:2px}
 .sb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;font-family:inherit;font-size:13.5px;font-weight:600;color:#d6e2ec;padding:8px 10px;border-radius:7px;cursor:pointer;margin-bottom:1px}
 .sb:hover{background:var(--navy2);color:#fff}
+.sb.head{justify-content:space-between}
 .sb.head.has{color:#fff}
 .sb.on{background:var(--navy2);color:#fff;border-left-color:var(--teal)}
-.arrow{display:inline-block;font-size:9px;color:#7f97ad;transition:transform .15s;width:10px}
-.arrow.open{transform:rotate(90deg)}
+.chev{flex:none;color:#7f97ad;transition:transform .15s}
+.chev.open{transform:rotate(180deg)}
+.sb.head:hover .chev{color:#fff}
 .sub{display:none;margin:1px 0 6px 18px;padding-left:4px;border-left:1px solid #2b4663}
 .sub.show{display:block}
 .sb.item{font-weight:500;font-size:12.5px;padding:6px 10px}
@@ -35,16 +38,48 @@ header{position:sticky;top:0;z-index:10;height:var(--hh);display:flex;align-item
 .card h2{margin:0 0 6px;font-size:18px;color:var(--navy)}
 .card p{margin:8px 0}
 .mut{color:var(--mut)}
+
+.sech{grid-column:1/-1;margin:8px 0 -6px;font-size:18px;color:var(--navy)}
+.pagetitle{grid-column:1/-1;margin:0;font-size:28px;color:var(--navy)}
+.hero{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#0b2239,#143250);color:#fff;border-radius:14px;padding:32px}
+.hero h2{margin:0 0 10px;font-size:24px;color:#fff}
+.hero p{margin:0 0 18px;color:#c9d8e6;font-size:15px}
+.hero .run{width:auto;margin:0;padding:11px 24px;background:var(--teal)}
+.hero .run:hover{background:#12b3af}
+.hero svg{width:100%;height:auto;border-radius:12px;display:block}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.mod{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 1px 2px rgba(11,34,57,.05)}
+.mod:hover{border-color:var(--teal)}
+.mod small{display:block;color:var(--mut);font-size:12px}
+.mod b{display:block;color:var(--navy);font-size:14.5px}
+.mod.plain{cursor:default;background:#f6f9fb}
+.mod.plain:hover{border-color:var(--line)}
+.mod.plain b{font-size:20px;margin-top:2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.step{background:#f6f9fb;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:8px;padding:14px 16px}
+.step b{display:block;color:var(--navy);margin-bottom:4px}
+.step span{color:var(--mut)}
+
 .drop{display:flex;align-items:center;justify-content:center;border:2px dashed #b7c9d6;border-radius:10px;background:#f6f9fb;height:220px;margin-top:14px;cursor:pointer;color:var(--blue);font-weight:600;overflow:hidden}
 .drop:hover{border-color:var(--teal)}
 .drop img{max-width:100%;max-height:216px}
 .run{margin-top:14px;width:100%;border:0;border-radius:8px;padding:11px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
 .run:hover{background:var(--navy)}
+.run:disabled{opacity:.6;cursor:wait}
+.run.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.run.ghost:hover{background:var(--soft)}
+.trainrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.trainrow label{font-weight:600;min-width:52px}
+.trainrow input,.trainrow select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.trainrow input{width:110px}
+.trainrow select{min-width:190px}
+.trainrow .run{width:auto;margin:0;padding:10px 24px}
+pre.log{margin:10px 0 0;padding:12px;background:var(--navy);color:#d6e2ec;border-radius:8px;max-height:210px;overflow:auto;font:12.5px/1.5 Consolas,"Courier New",monospace;white-space:pre-wrap}
 .res{margin-top:14px;font-size:14px}
 .note{background:#fff4e8;color:#8a5a2b;border-radius:8px;padding:10px 14px;font-size:13px}
 .st{font-size:11px;padding:2px 9px;border-radius:99px;background:#d6f3e6;color:#1f7a54;vertical-align:middle;font-weight:600}
 .st.soon{background:#fff0dc;color:#a8662a}
-.met{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin:16px 0 4px}
 .met div{background:#f6f9fb;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:8px;padding:12px 8px;text-align:center}
 .met b{display:block;font-size:20px;color:var(--navy)}
 .met span{font-size:12px;color:var(--mut)}
@@ -53,6 +88,7 @@ header{position:sticky;top:0;z-index:10;height:var(--hh);display:flex;align-item
 table{width:100%;border-collapse:collapse;margin-top:10px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);font-size:13.5px}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);background:var(--soft);white-space:nowrap}
+tr.hl td{background:#e8f6f4;font-weight:600}
 .ok{color:#1f7a54;font-weight:700}
 .bad{color:#c0392b;font-weight:700}
 .curve{display:flex;align-items:flex-end;gap:2px;height:70px;margin:8px 0}
@@ -69,18 +105,19 @@ footer{display:flex;align-items:center;justify-content:center;height:40px;font-s
 @media(max-width:1000px){
   .layout{grid-template-columns:200px 1fr}
   main{padding:0}
+  .hero{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
 }
 </style></head>
 <body>
 <header>
   <div class="brand">
-    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
-      <circle cx="20" cy="20" r="18" fill="#0b2239"/>
-      <circle cx="20" cy="20" r="13" fill="none" stroke="#0f9d9a" stroke-width="2"/>
-      <circle cx="20" cy="20" r="6" fill="#0f9d9a"/>
-      <circle cx="20" cy="20" r="2.5" fill="#fff"/>
-      <path d="M7 20h4M29 20h4" stroke="#7fd6d3" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </div>
     <div><b>RetinaLab</b><small>Retinal fundus disease-risk screening with deep learning</small></div>
   </div>
   <div class="hr"><div class="meta" id="meta"></div><div class="pill">Educational use only</div></div>
@@ -94,8 +131,13 @@ footer{display:flex;align-items:center;justify-content:center;height:40px;font-s
 <script>
 const M={{ modules|tojson }}, D={{ data|tojson }};
 
+// Small icon drawn with code (SVG): a chevron arrow for the dropdown sections
+const CHEV=open=>`<svg class="chev ${open?'open':''}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+
 // Sidebar: 'drop' groups open a dropdown, 'btn' groups are single buttons.
 const NAV=[
+  {sec:'Workspace', groups:[
+    {name:'Home', type:'btn', items:['home']}]},
   {sec:'Dataset', groups:[
     {name:'Data', type:'drop', items:['load','eda']}]},
   {sec:'Baselines', groups:[
@@ -108,73 +150,247 @@ const NAV=[
     {name:'LSTM', type:'btn', items:['lstm']},
     {name:'GRU', type:'btn', items:['gru']}]},
   {sec:'Evaluation', groups:[
-    {name:'Compare', type:'btn', items:['compare']}]}
+    {name:'Compare', type:'btn', items:['compare']}]},
+  {sec:'Live demo', groups:[
+    {name:'Try it yourself', type:'btn', items:['try']}]}
 ];
 const GROUPS=NAV.flatMap(s=>s.groups);
 const ORDER=['perceptron','mlp','ann','cnn','rnn','lstm','gru','resnet50','efficientnet_b0','convnext_tiny'];
 const GATES=['and','or','xor'];
-const $=s=>document.querySelector(s), get=id=>M.find(x=>x.id===id);
-let cur='load', G=null, open=new Set(['Data']);   // only one dropdown open at a time
+// pages that are not in the server's module list
+const EXTRA={home:{id:'home',title:'Home',ready:true}, try:{id:'try',title:'Try it yourself',ready:true}};
+const $=s=>document.querySelector(s), get=id=>M.find(x=>x.id===id)||EXTRA[id];
+let cur='home', G=null, open=new Set();           // only one dropdown open at a time
+let tryModel='gru';                               // model chosen on the Try page
+let JOB=null, pollPromise=null;                   // the current training job, as last reported by the server
 
 $('#meta').textContent='RFMiD dataset | '+D.total.toLocaleString()+' fundus images';
 
-const fmt=v=>v===undefined?'-':v.toFixed(3);
+const fmt=v=>(v===undefined||v===null)?'-':Number(v).toFixed(3);
+// epochs a model was trained for: saved by the dashboard, or counted from its saved history
+const epochsOf=id=>{const r=D.results[id]; if(!r) return null;
+  return r.epochs ?? (Array.isArray(r.history)?r.history.length:null)};
+const badgeFor=id=>D.results[id]?('Trained'+(epochsOf(id)?' · '+epochsOf(id)+' epochs':'')):'No results yet';
 
-const bars=()=>D.splits.map(s=>`<div>${s.name} <small class="mut">${s.total} images</small>
+// ---- Home: project overview in plain words
+const EYE=`<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d9a"/><stop offset="1" stop-color="#1f5a99"/></linearGradient></defs>
+ <rect width="320" height="200" rx="14" fill="url(#hg)"/>
+ <path d="M30 100 Q160 10 290 100 Q160 190 30 100Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="3"/>
+ <circle cx="160" cy="100" r="46" fill="#0b2239" stroke="#7fd6d3" stroke-width="3"/>
+ <circle cx="160" cy="100" r="30" fill="none" stroke="#0f9d9a" stroke-width="3"/>
+ <circle cx="160" cy="100" r="14" fill="#fff"/>
+ <circle cx="173" cy="87" r="5" fill="#0b2239" opacity=".35"/>
+</svg>`;
+
+// one card for every page in the sidebar (except Home)
+const modCards=()=>NAV.map(s=>s.groups.map(g=>g.items.filter(id=>id!=='home').map(id=>{
+  const t=get(id).title, label=(g.type==='btn' && g.name===t)?s.sec:g.name;
+  return `<button class="mod" onclick="pick('${id}')"><small>${label}</small><b>${t}</b></button>`;
+}).join('')).join('')).join('');
+
+const homeView=()=>`<h1 class="pagetitle">Project overview</h1>
+ <div class="hero"><div>
+   <h2>From logic gates to retinal screening</h2>
+   <p>Explore the AND, OR and XOR gates, then compare ten models that look at photos of the back of the eye and say <b>Normal</b> or <b>Abnormal</b>.</p>
+   <button class="run" onclick="pick('try')">Try it yourself</button>
+ </div><div>${EYE}</div></div>
+ <h2 class="sech">Project modules</h2>
+ <div class="wide mods">${modCards()}</div>
+ <h2 class="sech">How the project works</h2>
+ <div class="card wide"><div class="steps" style="margin-top:0">
+   <div class="step"><b>1. Eye photos</b><span>We start with ${D.total.toLocaleString()} photos of the back of the eye. Eye doctors already marked each one as Normal or Abnormal.</span></div>
+   <div class="step"><b>2. Computers learn</b><span>Each model studies the photos. We start with the simplest, a single tiny neuron, and move up to advanced networks.</span></div>
+   <div class="step"><b>3. Normal or Abnormal</b><span>Give a new photo to a model and it says Normal or Abnormal and how sure it is. It is a learning project, not a doctor.</span></div>
+ </div></div>`;
+
+// ---- Dataset page, in words
+const SPLIT_INFO={train:['Practice photos','The computer learns from these.'],
+  val:['Quiz photos','Used to pick the best version while it learns.'],
+  test:['Exam photos','Never seen while learning. Used for the final score.']};
+const splitName=n=>(SPLIT_INFO[n]||[n])[0];
+
+const bars=()=>D.splits.map(s=>`<div>${splitName(s.name)} <small class="mut">${s.total} photos</small>
  <div class="pb"><i style="background:linear-gradient(90deg,#3cc08a ${100-s.pct}%,#1f5a99 ${100-s.pct}%)"></i></div></div>`).join('')
  +'<small class="mut">Green = normal, blue = abnormal</small>';
 
-const loadView=()=>`<div class="card"><h2>Load Dataset</h2><p class="mut">RFMiD fundus images with the official splits.</p>
- <table><tr><th>Split</th><th>Images</th><th>Normal</th><th>Abnormal</th><th>%</th></tr>
- ${D.splits.map(s=>`<tr><td>${s.name}</td><td>${s.total}</td><td>${s.normal}</td><td>${s.abnormal}</td><td>${s.pct}%</td></tr>`).join('')}</table></div>
- <div class="card"><h2>Class balance</h2><br>${bars()}
- <p class="note">About 79% of images are abnormal, so we judge models by recall and F1, not accuracy alone.</p></div>`;
+const loadView=()=>`<div class="card wide"><h2>The photos we used</h2>
+ <p>We used <b>${D.total.toLocaleString()}</b> eye photos from a public collection called RFMiD. Eye doctors had already looked at every photo and marked it <b>Normal</b> or <b>Abnormal</b>. That is our answer key. We split the photos into three piles, like school:</p>
+ <div class="mods">${D.splits.map(s=>{const t=SPLIT_INFO[s.name]||[s.name,''];
+   return `<div class="mod plain"><small>${t[0]}</small><b>${s.total.toLocaleString()} photos</b><span class="mut" style="display:block;margin-top:4px;font-size:12.5px">${t[1]}</span></div>`}).join('')}</div></div>
+ <div class="card wide"><h2>Normal and abnormal photos</h2>
+ <p>About <b>${Math.round(D.pct/10)} out of every 10</b> photos show a problem.</p>
+ ${bars()}
+ <p class="note">Because most photos are abnormal, a lazy computer that always said "Abnormal" would still be right about ${Math.round(D.pct/10)} times out of 10. So we check the models more carefully than with a single score.</p></div>`;
 
 const edaView=()=>`<div class="card wide"><h2>Exploratory analysis</h2>
  <div class="imgs">${D.charts.map(c=>`<img src="/static/charts/${c}">`).join('')}</div></div>`;
 
-const compareView=()=>`<div class="card wide"><h2>Model comparison</h2>
- <p class="mut">Test set, 640 images. Always saying "abnormal" scores 0.791.</p>
- <table><tr><th>Model</th><th>Params</th><th>Acc</th><th>Macro-F1</th><th>Normal rec</th><th>Abn rec</th></tr>
+// The comparison table (hl = the model whose row to highlight)
+const compareTable=hl=>`<table><tr><th>Model</th><th>Params</th><th>Acc</th><th>Macro-F1</th><th>Normal rec</th><th>Abn rec</th></tr>
  ${ORDER.filter(k=>D.results[k]).map(k=>{const r=D.results[k];
-  return `<tr><td>${r.model}</td><td>${r.parameters}</td><td>${fmt(r.accuracy)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.recall_normal)}</td><td>${fmt(r.recall_abnormal)}</td></tr>`}).join('')}</table></div>
+  return `<tr class="${k===hl?'hl':''}"><td>${r.model}</td><td>${r.parameters}</td><td>${fmt(r.accuracy)}</td><td>${fmt(r.macro_f1)}</td><td>${fmt(r.recall_normal)}</td><td>${fmt(r.recall_abnormal)}</td></tr>`}).join('')}</table>`;
+
+const compareView=()=>`<div class="card wide"><h2>Model comparison</h2>
+ <p class="mut">Test set, 640 images. Always saying "abnormal" scores 0.791. Retrain a model on the Try it yourself page and its row updates.</p>
+ ${compareTable(null)}</div>
  <div class="card wide"><h2>Test-set chart</h2>
- <img src="/static/results/comparison.png" style="width:100%;max-width:1000px;display:block;margin:10px auto 0;border-radius:8px"></div>`;
+ <img src="/static/results/comparison.png?t=${Date.now()}" style="width:100%;max-width:1000px;display:block;margin:10px auto 0;border-radius:8px"></div>`;
+
+const cmpCard=hl=>`<div class="card wide" id="cmp"><h2>Comparison table</h2>
+ <p class="mut">Test set, 640 images. A finished training run replaces that model's row. The model you chose is highlighted.</p>
+ ${compareTable(hl)}</div>`;
+function refreshCmp(hl){const b=$('#cmp'); if(b) b.outerHTML=cmpCard(hl)}
 
 const metrics=id=>{const r=D.results[id]||{};
  return `<div class="met"><div><b>${fmt(r.accuracy)}</b><span>Accuracy</span></div>
  <div><b>${fmt(r.recall_normal)}</b><span>Normal recall</span></div>
+ <div><b>${fmt(r.recall_abnormal)}</b><span>Abnormal recall</span></div>
  <div><b>${fmt(r.macro_f1)}</b><span>Macro-F1</span></div></div>`};
 
-const infoCard=(m,badge,extra)=>`<div class="card"><h2>${m.title} <span class="st ${badge==='No results yet'?'soon':''}">${badge}</span></h2>
+const infoCard=(m,badge,extra,wide)=>`<div class="card${wide?' wide':''}" id="info"><h2>${m.title} <span class="st ${badge==='No results yet'?'soon':''}">${badge}</span></h2>
  <small class="mut">${m.file}</small><p>${m.text}</p><ul>${m.how.map(h=>`<li>${h}</li>`).join('')}</ul>${extra}</div>`;
 
-const modelView=m=>`<div class="card"><h2>Try it yourself</h2>
- <p class="mut">Upload a retinal fundus image to see what ${m.title} predicts.</p>
- <label class="drop"><input type="file" id="f" accept="image/*" hidden><span id="hint">Click to choose an image</span></label>
- <button class="run" id="run">Run prediction</button><div class="res" id="res"></div></div>`
- + infoCard(m, D.results[m.id]?'Trained':'No results yet', metrics(m.id));
+// A model page: description and scores only. Training and image upload live on the Try page.
+const tryLink=id=>`<p style="margin-top:16px"><button class="run ghost" style="width:auto;margin:0;padding:9px 18px" onclick="goTry('${id}')">Retrain or test an image in Try it yourself</button></p>`;
+const modelCard=m=>infoCard(m, badgeFor(m.id), metrics(m.id)+tryLink(m.id), true);
+const modelView=m=>modelCard(m);
 
 const gateView=m=>`<div class="card"><h2>${m.title}</h2><div id="gate" class="mut">Training...</div></div>`
  + infoCard(m,'Live demo','<div id="gmet"></div><div id="curve"></div>');
 
-function wire(){
+// ---- The Try it yourself page
+// The result block: label, percentages and the model's scores
+const resultHTML=(j,id)=>{
+  const ep=epochsOf(id);
+  return `<b style="font-size:18px">${j.label}</b>
+   <div class="pb"><i style="width:${(j.abnormal*100).toFixed(0)}%;background:#1f5a99"></i></div>
+   Normal ${(j.normal*100).toFixed(1)}% | Abnormal ${(j.abnormal*100).toFixed(1)}%
+   <p class="mut" style="margin-bottom:0">${(get(id)||{}).title}${ep?' trained for '+ep+' epochs':''}. Its scores on the 640 test images:</p>
+   ${metrics(id)}
+   <p class="mut" style="font-size:12px">These scores describe the model, not this one photo, so they stay the same for every image. Educational demo only.</p>`;
+};
+
+const RES_EMPTY='<p class="mut">The prediction and the model\'s scores will appear here.</p>';
+
+const tryView=()=>`<div class="card"><h2>Try it yourself</h2>
+ <p class="mut">1. Upload a retinal fundus image. 2. Pick a model. 3. Type the number of epochs. 4. Click Train &amp; predict.</p>
+ <label class="drop"><input type="file" id="f" accept="image/*" hidden><span id="hint">Click to choose an image</span></label>
+ <div class="trainrow"><label for="tm">Model</label>
+ <select id="tm">${ORDER.map(id=>`<option value="${id}" ${id===tryModel?'selected':''}>${get(id).title}</option>`).join('')}</select></div>
+ <div class="trainrow"><label for="ep">Epochs</label>
+ <input id="ep" type="number" min="1" max="500" step="1" placeholder="e.g. 10" required>
+ <button class="run" id="trainbtn">Train &amp; predict</button></div>
+ <p class="mut" style="font-size:12.5px;margin:6px 0 0">Type any whole number from 1 to 500. The small models take seconds per epoch. ResNet50, EfficientNet-B0 and ConvNeXt-Tiny take minutes.</p>
+ <button class="run ghost" id="run">Predict only (no retraining)</button>
+ <p class="mut" id="tstatus"></p><pre class="log" id="tlog" hidden></pre></div>
+ <div class="card"><h2>Result</h2>
+ <div class="res" id="res">${RES_EMPTY}</div></div>
+ ${cmpCard(tryModel)}`;
+
+function wireTry(){
   const f=$('#f');
   f.onchange=()=>{const x=f.files[0]; if(x) $('#hint').innerHTML=`<img src="${URL.createObjectURL(x)}">`};
+  $('#tm').onchange=()=>{
+    tryModel=$('#tm').value;
+    refreshCmp(tryModel);
+  };
   $('#run').onclick=async()=>{
     const x=f.files[0], res=$('#res');
     if(!x){res.innerHTML='<span class="mut">Choose an image first.</span>';return}
-    const fd=new FormData(); fd.append('model',cur); fd.append('image',x);
     res.textContent='Running...';
-    try{
-      const j=await (await fetch('/predict',{method:'POST',body:fd})).json();
-      if(!j.ready){res.innerHTML=`<div class="note">${j.message||'Prediction failed.'}</div>`;return}
-      res.innerHTML=`<b style="font-size:18px">${j.label}</b>
-        <div class="pb"><i style="width:${(j.abnormal*100).toFixed(0)}%;background:#1f5a99"></i></div>
-        Normal ${(j.normal*100).toFixed(1)}% | Abnormal ${(j.abnormal*100).toFixed(1)}%
-        <p class="mut" style="font-size:12px">Educational demo only. Small models trained on 1,920 images are not reliable for real cases.</p>`;
-    }catch(e){res.textContent='Could not reach the server.'}
+    await classifyAndShow(x,$('#tm').value);
   };
+}
+
+// Send one image to the server and show Normal/Abnormal plus the model's scores
+async function classifyAndShow(x,id){
+  const res=$('#res');
+  try{
+    const fd=new FormData(); fd.append('model',id); fd.append('image',x);
+    const j=await (await fetch('/predict',{method:'POST',body:fd})).json();
+    if(cur!=='try' || !res.isConnected) return;
+    if(!j.ready){res.innerHTML=`<div class="note">${j.message||'Prediction failed.'}</div>`;return}
+    res.innerHTML=resultHTML(j,id);
+  }catch(e){
+    if(res.isConnected) res.textContent='Could not reach the server.';
+  }
+}
+
+// ---- Training from the dashboard
+function updateTrainUI(){
+  const status=$('#tstatus'), log=$('#tlog'), btn=$('#trainbtn'), runBtn=$('#run');
+  if(!status) return;                                   // this page has no training controls
+  const running=!!JOB && JOB.status==='running';
+  if(btn) btn.disabled=running;
+  if(runBtn) runBtn.disabled=running;
+  if(!JOB){status.textContent=''; log.hidden=true; return}
+  log.hidden=!JOB.lines.length;
+  log.textContent=JOB.lines.join('\n');
+  log.scrollTop=log.scrollHeight;
+  const name=(get(JOB.model)||{}).title||JOB.model;
+  if(running) status.textContent=`Training ${name} for ${JOB.epochs} epochs. Keep the app running; this can take a while.`;
+  else if(JOB.status==='failed') status.textContent=`${name} training failed. Read the log below.`;
+  else if(JOB.status==='completed') status.textContent=`${name} finished.`;
+}
+
+function refreshInfo(){
+  const box=$('#info');
+  if(!box || GATES.includes(cur) || !M.find(x=>x.id===cur)) return;
+  box.outerHTML=modelCard(get(cur));                    // new scores, without reloading the page
+}
+
+async function runPoll(){
+  try{
+    while(true){
+      JOB=(await (await fetch('/api/training')).json()).job;
+      updateTrainUI();
+      if(!JOB || JOB.status!=='running') break;
+      await new Promise(r=>setTimeout(r,1000));
+    }
+    if(JOB && JOB.status==='completed'){
+      D.results=await (await fetch('/api/results')).json();     // pick up the new scores
+      const m=get(JOB.model); if(m) m.ready=true;
+      renderSide();
+      if(cur==='compare') render();
+      else if(cur==='try') refreshCmp(JOB.model);
+      else refreshInfo();
+    }
+  }catch(e){}
+  return JOB;
+}
+function poll(){
+  if(!pollPromise) pollPromise=runPoll().finally(()=>{pollPromise=null});
+  return pollPromise;
+}
+
+async function attachTraining(){
+  const btn=$('#trainbtn');
+  if(!btn) return;
+  btn.onclick=async()=>{
+    const id=$('#tm').value, status=$('#tstatus'), res=$('#res'), x=$('#f').files[0], n=Number($('#ep').value);
+    if(!$('#ep').value || !Number.isInteger(n) || n<1 || n>500){status.textContent='Type the number of epochs you want (a whole number from 1 to 500).';return}
+    res.innerHTML='<p class="mut">Training... the result appears here when it finishes.</p>';
+    try{
+      const r=await fetch('/api/training/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({epochs:n})});
+      const j=await r.json();
+      if(!r.ok){status.textContent=j.error||'Could not start training.'; res.innerHTML=RES_EMPTY; return}
+      JOB=j.job; updateTrainUI();
+      const done=await poll();                                   // wait until training ends
+      if(cur!=='try' || !res.isConnected) return;
+      if(done && done.status==='completed'){
+        if(x){res.innerHTML='<p class="mut">Training finished. Predicting...</p>'; await classifyAndShow(x,id)}
+        else res.innerHTML='<p>Training finished. Choose an image and click Predict only to classify it.</p>'+metrics(id);
+      }else if(done && done.status==='failed'){
+        res.innerHTML='<div class="note">Training failed. Read the log on the left.</div>';
+      }
+    }catch(e){status.textContent='Could not reach the server.'}
+  };
+  try{
+    JOB=(await (await fetch('/api/training')).json()).job;       // show a job that is already running or just finished
+    updateTrainUI();
+    if(JOB && JOB.status==='running') poll();
+  }catch(e){}
 }
 
 async function loadGate(id){
@@ -213,7 +429,7 @@ function renderSide(){
     const isOpen=open.has(g.name);
     return `<div class="grp">
       <button class="sb head ${g.items.includes(cur)?'has':''}" onclick="toggle('${g.name}')">
-        <span class="arrow ${isOpen?'open':''}">&#9656;</span>${g.name}</button>
+        <span>${g.name}</span>${CHEV(isOpen)}</button>
       <div class="sub ${isOpen?'show':''}">${g.items.map(id=>{const m=get(id);
         return `<button class="sb item ${id===cur?'on':''}" onclick="pick('${id}')"><i class="dot ${m.ready?'ready':''}"></i>${m.title}</button>`}).join('')}</div>
     </div>`;
@@ -223,11 +439,13 @@ function renderSide(){
 function render(){
   renderSide();
   const v=$('#view');
-  if(cur==='load') v.innerHTML=loadView();
+  if(cur==='home') v.innerHTML=homeView();
+  else if(cur==='load') v.innerHTML=loadView();
   else if(cur==='eda') v.innerHTML=edaView();
   else if(cur==='compare') v.innerHTML=compareView();
+  else if(cur==='try'){v.innerHTML=tryView(); wireTry(); attachTraining();}
   else if(GATES.includes(cur)){v.innerHTML=gateView(get(cur)); loadGate(cur);}
-  else {v.innerHTML=modelView(get(cur)); wire();}
+  else v.innerHTML=modelView(get(cur));
   window.scrollTo(0,0);
 }
 function toggle(name){const was=open.has(name); open.clear(); if(!was) open.add(name); renderSide()}
@@ -238,5 +456,6 @@ function pick(id){
   if(g && g.type==='drop') open.add(g.name);
   render();
 }
+function goTry(id){tryModel=id; pick('try')}   // jump from a model page to the Try page with that model chosen
 render();
 </script></body></html>

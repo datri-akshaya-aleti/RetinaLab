@@ -4,8 +4,11 @@
     python transfer_retinal.py efficientnet_b0
     python transfer_retinal.py convnext_tiny
     python transfer_retinal.py resnet50 200      # quick test: at most 200 images per split
+
+The number of epochs comes from the EPOCHS environment variable (the dashboard sets it).
 """
 import json
+import os
 import sys
 
 import torch
@@ -21,6 +24,7 @@ torch.set_num_threads(10)
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 SIZE, BATCH = 160, 32
 FREEZE_EPOCHS, FINETUNE_EPOCHS = 2, 3
+TOTAL_EPOCHS = max(1, int(os.environ.get("EPOCHS", FREEZE_EPOCHS + FINETUNE_EPOCHS)))
 MEAN, STD = rc.IMAGENET_MEAN.to(DEVICE), rc.IMAGENET_STD.to(DEVICE)
 
 
@@ -47,16 +51,18 @@ def predict(model, X):
 def main(name, limit=None):
     data = rc.get_images(SIZE, limit)
     (Xtr, ytr), (Xva, yva), (Xte, yte) = data["train"], data["val"], data["test"]
-    print(f"{name} on {DEVICE} | train {len(Xtr)} val {len(Xva)} test {len(Xte)}")
+    print(f"{name} on {DEVICE} | {TOTAL_EPOCHS} epochs | train {len(Xtr)} val {len(Xva)} test {len(Xte)}",
+          flush=True)
 
     model, head = rc.build_transfer(name)
     model.to(DEVICE)
     loss_fn = nn.CrossEntropyLoss(weight=rc.class_weights(ytr).to(DEVICE))
     loader = DataLoader(TensorDataset(Xtr, ytr), batch_size=BATCH, shuffle=True)
 
+    freeze = max(1, round(TOTAL_EPOCHS * 0.4))     # first ~40% of epochs: train only the new head
     best_f1, best_state, history = -1.0, None, []
-    for epoch in range(FREEZE_EPOCHS + FINETUNE_EPOCHS):
-        frozen = epoch < FREEZE_EPOCHS
+    for epoch in range(TOTAL_EPOCHS):
+        frozen = epoch < freeze
         for p in model.parameters():
             p.requires_grad = not frozen
         for p in head.parameters():
@@ -79,7 +85,7 @@ def main(name, limit=None):
         history.append({"epoch": epoch + 1, "loss": round(total / len(Xtr), 4),
                         "val_macro_f1": round(float(val_f1), 4),
                         "phase": "head only" if frozen else "fine-tune"})
-        print(history[-1])
+        print(history[-1], flush=True)
         if val_f1 > best_f1:
             best_f1 = val_f1
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
@@ -103,8 +109,8 @@ def main(name, limit=None):
         path.write_text(json.dumps(d, indent=2))
 
     torch.save({"state": best_state, "name": name}, rc.HERE / "models" / f"{name}.pt")
-    print("Saved:", {k: res[k] for k in ("accuracy", "recall", "specificity", "macro_f1", "auc")})
-    print("Normal recall:", extra["recall_normal"], "| Abnormal recall:", extra["recall_abnormal"])
+    print("Saved:", {k: res[k] for k in ("accuracy", "recall", "specificity", "macro_f1", "auc")}, flush=True)
+    print("Normal recall:", extra["recall_normal"], "| Abnormal recall:", extra["recall_abnormal"], flush=True)
 
 
 if __name__ == "__main__":
